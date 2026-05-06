@@ -11,6 +11,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -26,6 +28,8 @@ fun HomeScreen(
     onAddCategoryClick: () -> Unit,
     onCategoryClick: (String) -> Unit
 ) {
+    val categories by viewModel.categories.collectAsState()
+
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
         floatingActionButton = {
@@ -43,7 +47,7 @@ fun HomeScreen(
                 .padding(paddingValues)
                 .padding(16.dp)
         ) {
-            items(viewModel.categories) { category ->
+            items(categories) { category ->
                 CategoryCard(
                     category = category,
                     onClick = { onCategoryClick(category.id) }

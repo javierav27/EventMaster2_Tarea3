@@ -14,6 +14,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -30,8 +33,12 @@ fun EventsScreen(
     onEventClick: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    val events = viewModel.getEventsByCategory(categoryId)
-    val categoryName = viewModel.categories.find { it.id == categoryId }?.name ?: "Eventos"
+    // Usamos remember para mantener la referencia al StateFlow y collectAsState para observar los cambios
+    val eventsStateFlow = remember(categoryId) { viewModel.getEventsByCategory(categoryId) }
+    val events by eventsStateFlow.collectAsState()
+    
+    val categories by viewModel.categories.collectAsState()
+    val categoryName = categories.find { it.id == categoryId }?.name ?: "Eventos"
 
     Scaffold(
         topBar = {
