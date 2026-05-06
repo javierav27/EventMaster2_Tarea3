@@ -4,8 +4,11 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
 import com.example.eventmaster.models.Category
 import com.example.eventmaster.models.Event
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class EventMasterViewModel : ViewModel() {
+@HiltViewModel
+class EventMasterViewModel @Inject constructor() : ViewModel() {
 
     // Listas observables (datos en memoria RAM)
     private val _categories = mutableStateListOf<Category>()

@@ -8,7 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -16,6 +16,7 @@ import androidx.navigation.toRoute
 import com.example.eventmaster.ui.screens.*
 import com.example.eventmaster.ui.theme.EventMasterTheme
 import com.example.eventmaster.viewmodel.EventMasterViewModel
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -33,6 +34,7 @@ data class AddEvent(val categoryId: String)
 @Serializable
 data class EventDetail(val eventId: String)
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,7 +51,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun EventMasterApp() {
     val navController = rememberNavController()
-    val viewModel: EventMasterViewModel = viewModel()
+    val viewModel: EventMasterViewModel = hiltViewModel()
 
     NavHost(navController = navController, startDestination = Home) {
         composable<Home> {

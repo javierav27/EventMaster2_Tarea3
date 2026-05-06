@@ -13,6 +13,8 @@ kotlinxSerializationJson = "1.7.3"
 version-hilt = "2.51.1"
 ksp = "2.0.21-1.0.27"
 hilt-navigation-compose = "1.2.0"
+room_version = "2.8.4"
+
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -32,6 +34,9 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "version-hilt" }
 hilt-android-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "version-hilt" }
 hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hilt-navigation-compose" }
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room_version" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room_version" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
